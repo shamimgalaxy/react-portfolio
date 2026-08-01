@@ -1,25 +1,56 @@
-import React,{useEffect} from "react";
+import React, { useEffect } from "react";
 import gsap from "gsap";
-import {ScrollTrigger, ScrollSmoother , SplitText} from "gsap/all";
+import { ScrollTrigger, SplitText, ScrollSmoother } from "gsap/all";
 
+import Cursor from "./assets/ui/cursor/Cursor";
+import Navbar from "./components/NavBar/Navbar";
+import Hero from "./components/Hero/Hero";
+import WhoAmI from "./components/WhoAmI/WhoAmI";
+import Experience from "./components/Experience/Experience";
+import Warp from "./assets/Warp/Warp";
+import Certifications from "./components/TechnicalCertifications/Certifications";
+import TechStack from "./components/TechStack/TechStack";
+import Contact from "./components/Contact/Contact";
+import Projects from "./components/Projects/Projects";
+
+gsap.registerPlugin(ScrollTrigger, SplitText, ScrollSmoother);
 
 const App = () => {
   useEffect(() => {
-    ScrollSmoother.create({
-      smooth: 1,
+    const smoother = ScrollSmoother.create({
+      wrapper: "#smooth-wrapper",
+      content: "#smooth-content",
+      smooth: 3,
       effects: true,
-      normaLizeScroll: true,
+      normalizeScroll: true,
     });
+
     ScrollTrigger.refresh();
+
+    return () => {
+      smoother && smoother.kill();
+    };
   }, []);
 
   return (
     <>
-    
+      <Warp />
+      <Cursor />
+      <div id="smooth-wrapper">
+        <Navbar />
+        <div id="smooth-content">
+          <Hero />
+          <WhoAmI />
+          {/* <DirectionalMarquee /> */}
+          <Experience />
+          <TechStack />
+          <Projects />
+          <Certifications />
+          <Contact />
+        </div>
+      </div>
     </>
-  )
+  );
+};
 
-}
-
-export default App
-
+export default App;
